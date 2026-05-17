@@ -48,6 +48,9 @@ sc start KernelBase
 - **[Risk Levels Explained](Risk-Levels-Explained)** – 风险等级的详细定义和使用前提。
 - **[FAQ](FAQ)** – DebugView 无输出、签名失败、加载顺序等常见问题。
 - **[Version History](Version-History)** – 从 v1.0.0 到 v1.5.0 的完整更新记录。
+- **[Demo Drivers](Demo-Drivers)** – WrongDemo 与 RightDemo 的完整源码和使用说明。
+- **[Contributing](Contributing)** – 报告问题、提交功能建议和代码贡献。
+- **[Roadmap](Roadmap)** – 未来版本规划与功能预告。
 
 ---
 
