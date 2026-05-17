@@ -45,6 +45,19 @@ If you encounter a bug, have a question, or want to suggest a new feature:
 
 ---
 
+## 📜 Attribution / 署名
+
+This project includes a [NOTICE](https://github.com/YunLv-L/KernelBase/blob/main/NOTICE) file that requires attribution to the original author.  
+本项目包含一个 [NOTICE](https://github.com/YunLv-L/KernelBase/blob/main/NOTICE) 文件，要求对原作者进行署名。
+
+By contributing to KernelBase, you agree that your contributions will be distributed under the attribution terms of the [NOTICE](https://github.com/YunLv-L/KernelBase/blob/main/NOTICE) file and the Apache License 2.0.  
+通过向 KernelBase 贡献代码，你同意你的贡献将按照 [NOTICE](https://github.com/YunLv-L/KernelBase/blob/main/NOTICE) 文件和 Apache License 2.0 的署名条款进行分发。
+
+Any fork, redistribution, or derivative work must retain the `Copyright` line from the NOTICE file.  
+任何 Fork、再分发或衍生作品都必须保留 NOTICE 文件中的 `Copyright` 行。
+
+---
+
 ## 📚 Wiki Contributions / Wiki 贡献
 
 The Wiki is open for improvements! You can help by:  
@@ -77,3 +90,6 @@ When proposing new functions, please categorize them by risk level:
 
 By contributing, you agree that your contributions will be licensed under the **Apache License 2.0** that covers this project.  
 通过贡献代码，你同意你的贡献将按照本项目的 **Apache License 2.0** 进行许可。
+
+See the [LICENSE](https://github.com/YunLv-L/KernelBase/blob/main/LICENSE) file for full details.  
+完整条款见 [LICENSE](https://github.com/YunLv-L/KernelBase/blob/main/LICENSE) 文件。
