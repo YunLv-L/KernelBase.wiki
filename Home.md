@@ -1,7 +1,7 @@
 # 🧠 KernelBase Wiki
 
-> A lightweight Windows kernel driver that exports **17 helper functions** for kernel development, categorized by risk level.  
-> 轻量 Windows 内核驱动，导出 **17 个辅助函数**，按风险等级分类。
+> A lightweight Windows kernel driver that exports **22 helper functions** for kernel development, categorized by risk level.  
+> 轻量 Windows 内核驱动，导出 **22 个辅助函数**，按风险等级分类。
 
 ---
 
@@ -17,9 +17,9 @@ KernelBase 是一个极简、无设备、无 IOCTL 的内核驱动，为常见�
 
 | 风险等级 Risk Level | 函数数量 Count | 说明 Description |
 |---------------------|---------------|------------------|
-| ✅ **Safe / 安全** | 8 | 纯只读操作，可随时调用。 |
-| ⚠️ **Moderate / 中危** | 5 | 返回敏感对象或需注意使用条件。 |
-| 🔴 **High / 高危** | 4 | **必须在内核调试模式下使用**（PatchGuard 禁用）。 |
+| ✅ **Safe / 安全** | 10 | 纯只读操作，可随时调用。 |
+| ⚠️ **Moderate / 中危** | 6 | 返回敏感对象或需注意使用条件。 |
+| 🔴 **High / 高危** | 6 | **必须在内核调试模式下使用**（PatchGuard 禁用）。 |
 
 ---
 
@@ -43,11 +43,11 @@ sc start KernelBase
 
 - **[Home](Home)** – 你现在正在看的页面。
 - **[Quick Start](Quick-Start)** – 编译、签名、加载、验证的完整流程。
-- **[API Reference](API-Reference)** – 17 个导出函数的完整文档，按风险等级分组。
+- **[API Reference](API-Reference)** – 22 个导出函数的完整文档，按风险等级分组。
 - **[Calling KernelBase from Your Driver](Calling-KernelBase-from-Your-Driver)** – 如何从其他驱动正确调用 KernelBase 的导出。
 - **[Risk Levels Explained](Risk-Levels-Explained)** – 风险等级的详细定义和使用前提。
 - **[FAQ](FAQ)** – DebugView 无输出、签名失败、加载顺序等常见问题。
-- **[Version History](Version-History)** – 从 v1.0.0 到 v1.5.0 的完整更新记录。
+- **[Version History](Version-History)** – 从 v1.0.0 到 v1.6.0 的完整更新记录。
 - **[Demo Drivers](Demo-Drivers)** – WrongDemo 与 RightDemo 的完整源码和使用说明。
 - **[Contributing](Contributing)** – 报告问题、提交功能建议和代码贡献。
 - **[Roadmap](Roadmap)** – 未来版本规划与功能预告。
