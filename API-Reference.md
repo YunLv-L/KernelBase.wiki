@@ -116,6 +116,26 @@ ULONG GetSystemModuleCount(void);
 **Returns** the total number of currently loaded kernel modules.  
 **返回**当前已加载内核模块的总数。
 
+### `GetProcessPeb`
+
+```c
+PVOID GetProcessPeb(HANDLE ProcessId);
+```
+
+**Returns** the Process Environment Block (PEB) pointer for any process. Internally uses `PsGetProcessPeb`, an exported but undeclared kernel function.  
+**返回**任意进程的进程环境块（PEB）指针。内部使用已导出但未声明的内核函数 `PsGetProcessPeb`。
+
+---
+
+### `GetProcessMainModuleBase`
+
+```c
+PVOID GetProcessMainModuleBase(HANDLE ProcessId);
+```
+
+**Returns** the base address of the main executable (EXE) for any process, by parsing the PEB's loader list.  
+**通过**解析 PEB 的加载器链表，返回任意进程的主可执行文件（EXE）基址。
+
 ---
 
 ## ⚠️ Moderate / 中危（返回敏感对象或需注意使用条件）
@@ -191,8 +211,17 @@ NTSTATUS SafeReadKernelMemory(PVOID Address, PVOID Buffer, SIZE_T Size, PSIZE_T 
 **Returns** `STATUS_SUCCESS` on success, or an error status on failure.  
 **返回**成功时返回 `STATUS_SUCCESS`，失败时返回错误状态。
 
-**⚠️ Caution**: Do not read paged‑out memory at elevated IRQL; keep IRQL ≤ APC_LEVEL.  
-**⚠️ 注意**：请勿在高 IRQL 下读取已换出的分页内存；保持 IRQL ≤ APC_LEVEL。
+### `ReadProcessMemory`
+
+```c
+NTSTATUS ReadProcessMemory(HANDLE ProcessId, PVOID Address, PVOID Buffer, SIZE_T Size, PSIZE_T BytesRead);
+```
+
+**Safely** reads memory from any user‑mode process by PID, using `KeStackAttachProcess`. Includes exception protection.  
+**通过** PID 安全读取任意用户进程的内存，使用 `KeStackAttachProcess` 附加，包含异常保护。
+
+**⚠️ Caution**: May fail if the target process is protected (PPL). Keep IRQL ≤ APC_LEVEL.  
+**⚠️ 注意**：若目标进程受保护（PPL），可能失败。保持 IRQL ≤ APC_LEVEL。
 
 ---
 
@@ -279,6 +308,18 @@ NTSTATUS ForceCloseHandle(HANDLE ProcessId, HANDLE Handle);
 ```c
 ForceCloseHandle((HANDLE)1234, (HANDLE)0x1A8); // Close handle 0x1A8 in process 1234
 ```
+
+### `WriteProcessMemory`
+
+```c
+NTSTATUS WriteProcessMemory(HANDLE ProcessId, PVOID Address, PVOID Buffer, SIZE_T Size);
+```
+
+**Writes** memory to any user‑mode process by PID, using `KeStackAttachProcess`. **Debug mode required.**  
+**通过** PID 写入任意用户进程的内存，使用 `KeStackAttachProcess`。**需要调试模式。**
+
+**☠️ High‑Risk**: This function modifies another process's memory. Use only with PatchGuard disabled (debug mode).  
+**☠️ 高危**：此函数修改其他进程的内存。仅在 PatchGuard 禁用（调试模式）时使用。
 
 ---
 
