@@ -7,6 +7,7 @@ This page lists all KernelBase releases, their new features, and export counts.
 
 | Version | Date | Exports | Highlights / 亮点 |
 |---------|------|---------|-------------------|
+| **v1.6.0** | 2026-05-23 | 22 | `ReadProcessMemory`, `WriteProcessMemory`, `GetProcessPeb`, `GetProcessMainModuleBase`。Cross‑process memory access and PEB resolution. / 跨进程内存访问与 PEB 解析。 |
 | **v1.5.0** | 2026-05-17 | 17 | 首次引入未声明内核函数：`GetProcessObject`、`GetThreadObject`、`WriteKernelMemory`、`ForceUnloadDriver`、`ForceCloseHandle`。All exports categorized by risk level. / 所有导出函数按风险等级分类。 |
 | **v1.4.0** | 2026-05-17 | 12 | `IsAddressInModule`、`SafeReadKernelMemory`、`GetDriverObjectByName`。Safe memory access and driver object inspection. / 安全内存访问与驱动对象检查。 |
 | **v1.3.0** | 2026-05-17 | 9 | `GetModuleBaseByName`、`GetModuleSizeByName`、`GetSystemModuleCount`。Module information queries. / 模块信息查询。 |
