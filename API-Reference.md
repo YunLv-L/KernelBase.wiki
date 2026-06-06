@@ -138,6 +138,39 @@ PVOID GetProcessMainModuleBase(HANDLE ProcessId);
 
 ---
 
+### `GetThreadTeb`
+
+```c
+PVOID GetThreadTeb(HANDLE ThreadId);
+```
+
+**Returns** the Thread Environment Block (TEB) pointer of the specified thread. Internally uses `PsGetThreadTeb`, an exported but undeclared kernel function.  
+**返回**指定线程的线程环境块（TEB）指针。内部使用已导出但未声明的内核函数 `PsGetThreadTeb`。
+
+---
+
+### `GetProcessParentId`
+
+```c
+HANDLE GetProcessParentId(HANDLE ProcessId);
+```
+
+**Returns** the parent process ID of the given process. Uses `ZwQueryInformationProcess` via `ProcessBasicInformation` — no hardcoded offsets, fully compatible across Windows versions.  
+**返回**给定进程的父进程 ID。使用 `ZwQueryInformationProcess` 获取 `ProcessBasicInformation`，无硬编码偏移，跨 Windows 版本完全兼容。
+
+---
+
+### `GetModuleEntryPoint`
+
+```c
+PVOID GetModuleEntryPoint(PCWSTR ModuleName);
+```
+
+**Returns** the entry point address of a loaded kernel module (e.g., `ntoskrnl.exe`, `hal.dll`). Parses the PE header's `AddressOfEntryPoint` field.  
+**返回**已加载内核模块（如 `ntoskrnl.exe`、`hal.dll`）的入口点地址。解析 PE 头的 `AddressOfEntryPoint` 字段。
+
+---
+
 ## ⚠️ Moderate / 中危（返回敏感对象或需注意使用条件）
 
 These functions return sensitive pointers or require caution.  
@@ -222,6 +255,23 @@ NTSTATUS ReadProcessMemory(HANDLE ProcessId, PVOID Address, PVOID Buffer, SIZE_T
 
 **⚠️ Caution**: May fail if the target process is protected (PPL). Keep IRQL ≤ APC_LEVEL.  
 **⚠️ 注意**：若目标进程受保护（PPL），可能失败。保持 IRQL ≤ APC_LEVEL。
+
+### `SafeCompareKernelMemory`
+
+```c
+NTSTATUS SafeCompareKernelMemory(PVOID Address1, PVOID Address2, SIZE_T Size, PBOOLEAN Equal);
+```
+
+**Safely** compares two kernel memory regions using `RtlCompareMemory` with exception protection.  
+**带**异常保护地使用 `RtlCompareMemory` 比较两个内核内存区域。
+
+**Parameters / 参数：**
+- `Address1`, `Address2` – The two kernel addresses to compare. / 要比较的两个内核地址。
+- `Size` – Number of bytes to compare. / 要比较的字节数。
+- `Equal` – Receives `TRUE` if the two regions are identical, `FALSE` otherwise. / 如果两个区域相同则接收 `TRUE`，否则接收 `FALSE`。
+
+**Returns** `STATUS_SUCCESS` on success, or an error status on access violation.  
+**返回**成功时返回 `STATUS_SUCCESS`，访问违规则返回错误状态。
 
 ---
 
