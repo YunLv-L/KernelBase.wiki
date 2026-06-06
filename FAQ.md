@@ -121,6 +121,19 @@ sc start KernelBase
 sc create YourDriver type= kernel binPath= "C:\path\to\YourDriver.sys" depend= KernelBase
 ```
 
+
+### Q: `GetProcessParentId` returns NULL even though the process exists / `GetProcessParentId` 返回 NULL 但进程确实存在
+
+**A:** This function requires `PROCESS_QUERY_INFORMATION` access to the target process. If the process is protected (e.g., PPL, system critical), the call to `ZwOpenProcess` may fail. Additionally, some processes (like System, PID 4) have a parent PID of 0, which is normal.  
+**答：** 此函数需要对目标进程具有 `PROCESS_QUERY_INFORMATION` 访问权限。如果进程受保护（如 PPL、系统关键进程），`ZwOpenProcess` 调用可能失败。此外，某些进程（如 System，PID 4）的父进程 PID 为 0，属于正常现象。
+
+---
+
+### Q: What's the difference between `SafeCompareKernelMemory` and `RtlCompareMemory`? / `SafeCompareKernelMemory` 和 `RtlCompareMemory` 有什么区别？
+
+**A:** `SafeCompareKernelMemory` wraps `RtlCompareMemory` with `__try/__except` exception handling. If either of the two kernel addresses is invalid or unmapped, it returns an error status instead of crashing the system. Use it when comparing memory from untrusted or potentially invalid addresses.  
+**答：** `SafeCompareKernelMemory` 使用 `__try/__except` 异常处理包裹了 `RtlCompareMemory`。如果两个内核地址中的任何一个无效或未映射，它会返回错误状态而不会导致系统崩溃。当需要比较来自不可信或可能无效地址的内存时，应使用此函数。
+
 ---
 
 ## Safety / 安全
@@ -143,13 +156,16 @@ sc create YourDriver type= kernel binPath= "C:\path\to\YourDriver.sys" depend= K
 
 ### Q: How do I check which version of KernelBase is loaded? / 如何检查加载的 KernelBase 版本？
 
-**A:** Use `objdump` to list all exported functions. The number of exports corresponds to the version:
-使用 `objdump` 列出所有导出函数，导出函数的数量对应版本：
+**A:** Use `objdump` to list all exported functions. The number of exports corresponds to the version:  
+**答：** 使用 `objdump` 列出所有导出函数。导出数量与版本的对应关系如下：
 
 | Exports | Version |
 |---------|---------|
+| 1 | v1.0.0 |
 | 2 | v1.1.0 |
 | 6 | v1.2.0 |
 | 9 | v1.3.0 |
 | 12 | v1.4.0 |
 | 17 | v1.5.0 |
+| 21 | v1.6.0 |
+| 25 | v1.7.0 |
